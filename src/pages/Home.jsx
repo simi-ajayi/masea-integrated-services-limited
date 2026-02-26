@@ -241,7 +241,7 @@ function Home() {
                 viewport={{ once: true }}
                 transition={{ delay: 0.4 }}
               >
-                Waterpoints is a leading water and environmental consultancy firm with expertise 
+                MASEA INTEGRATED SERVICES LIMITED is a leading water and environmental consultancy firm with expertise 
                 in electrical engineering services. We specialize in providing comprehensive solutions 
                 for water management, environmental compliance, and electrical system design and installation. 
                 Our team of experienced professionals is dedicated to delivering quality services that meet 

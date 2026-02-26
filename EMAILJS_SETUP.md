@@ -37,7 +37,7 @@ Contact Form: {{subject}}
 
 **To Email:**
 ```
-olumideajayi@waterpoints.com.ng
+info@masea.com.ng
 ```
 
 **Reply To:**
@@ -69,7 +69,7 @@ npm run dev
 ## Template Variables Used
 
 The contact form sends these variables to EmailJS:
-- `to_email`: olumideajayi@waterpoints.com.ng
+- `to_email`: info@masea.com.ng
 - `from_name`: User's name
 - `from_email`: User's email
 - `phone`: User's phone (or "Not provided")

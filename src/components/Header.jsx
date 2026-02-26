@@ -60,8 +60,8 @@ function Header() {
         >
           <Link to="/" className="text-primary w-40 h-28 flex items-center justify-center absolute top-0 md:left-auto left-0 text-2xl font-bold no-underline">
           
-            <img src={logo} alt="Waterpoints" className="" />
-              <div className=' text-sm absolute bottom-7'>WaterPoints</div>
+            <img src={logo} alt="MASEA logo" className="" />
+              <div className=' text-sm absolute bottom-7'>MASEA</div>
           </Link>
         </div>
         

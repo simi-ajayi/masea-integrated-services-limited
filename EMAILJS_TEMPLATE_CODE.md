@@ -21,7 +21,7 @@ Contact Form: {{subject}}
         <!-- Header -->
         <div style="background: linear-gradient(135deg, #0066cc 0%, #004499 100%); padding: 30px 20px; text-align: center;">
             <h1 style="margin: 0; color: #ffffff; font-size: 28px; font-weight: 600; letter-spacing: 0.5px;">
-                WaterPoints Contact Form
+                MASEA INTEGRATED SERVICES LIMITED Contact Form
             </h1>
         </div>
 
@@ -29,7 +29,7 @@ Contact Form: {{subject}}
         <div style="padding: 30px 20px;">
             <div style="background-color: #f8f9fa; border-left: 4px solid #0066cc; padding: 15px 20px; margin-bottom: 25px; border-radius: 4px;">
                 <p style="margin: 0; color: #2c3e50; font-size: 14px; font-weight: 500;">
-                    A message from WaterPoints has been received. Kindly respond at your earliest convenience.
+                    A message from MASEA INTEGRATED SERVICES LIMITED has been received. Kindly respond at your earliest convenience.
                 </p>
             </div>
 
@@ -96,7 +96,7 @@ Contact Form: {{subject}}
         <!-- Footer -->
         <div style="background-color: #f8f9fa; padding: 20px; text-align: center; border-top: 1px solid #e1e8ed;">
             <p style="margin: 0; color: #95a5a6; font-size: 12px;">
-                This email was sent from the WaterPoints contact form.
+                This email was sent from the MASEA INTEGRATED SERVICES LIMITED contact form.
             </p>
             <p style="margin: 8px 0 0 0; color: #95a5a6; font-size: 12px;">
                 <a href="mailto:{{from_email}}" style="color: #0066cc; text-decoration: none; font-weight: 500;">Reply to {{from_email}}</a>
@@ -123,7 +123,7 @@ Make sure these variables are available in your EmailJS template:
 ✅ Responsive layout
 ✅ Email client compatible (uses inline styles)
 ✅ Clean typography
-✅ Brand colors (WaterPoints blue)
+✅ Brand colors (MASEA blue)
 ✅ Easy to read and scan
 ✅ Clickable email link
 ✅ Reply functionality

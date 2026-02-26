@@ -59,7 +59,7 @@ function Contact() {
 
       // Send email using EmailJS
       await emailjs.send(serviceId, templateId, {
-        to_email: 'olumideajayi@waterpoints.com.ng',
+        to_email: 'info@masea.com.ng',
         from_name: formData.name,
         from_email: formData.email,
         phone: formData.phone || 'Not provided',
@@ -91,9 +91,9 @@ function Contact() {
   };
 
   const contactInfo = [
-    { icon: '📍', title: 'Address', content: 'Lagos, Nigeria' },
-    { icon: '📧', title: 'Email', content: 'info@waterpoints.com' },
-    { icon: '📞', title: 'Phone', content: '+234 XXX XXX XXXX' },
+    { icon: '📍', title: 'Address', content: 'Plot 9/10, Road 10 Olaolu Ajayi Close, GRA 3RD Extension, Ado Ekiti, Ekiti State' },
+    { icon: '📧', title: 'Email', content: 'info@masea.com.ng' },
+    { icon: '📞', title: 'Phone', content: '08034120108' },
     { 
       icon: '🕒', 
       title: 'Business Hours', 

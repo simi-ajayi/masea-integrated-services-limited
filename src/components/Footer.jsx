@@ -115,9 +115,9 @@ function Footer() {
         >
           <h3 className="mb-4 text-primary text-xl font-semibold">Contact Info</h3>
           {[
-            { label: 'Email:', value: 'info@waterpoints.com' },
-            { label: 'Phone:', value: '+234 XXX XXX XXXX' },
-            { label: 'Address:', value: 'Lagos, Nigeria' }
+            { label: 'Email:', value: 'info@masea.com.ng' },
+            { label: 'Phone:', value: '08034120108' },
+            { label: 'Address:', value: 'Plot 9/10, Road 10 Olaolu Ajayi Close, GRA 3RD Extension, Ado Ekiti, Ekiti State' }
           ].map((info, i) => (
             <motion.p 
               key={i}
@@ -167,7 +167,7 @@ function Footer() {
         viewport={{ once: true }}
         transition={{ delay: 0.4 }}
       >
-        <p>&copy; {new Date().getFullYear()} Waterpoints. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} MASEA INTEGRATED SERVICES LIMITED. All rights reserved.</p>
       </motion.div>
     </motion.footer>
   );

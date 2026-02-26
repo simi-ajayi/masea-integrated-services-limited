@@ -47,7 +47,7 @@ function About() {
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
           >
-            About Waterpoints
+            About MASEA INTEGRATED SERVICES LIMITED
           </motion.h1>
           <motion.p 
             className="text-xl md:text-2xl opacity-90"
@@ -85,9 +85,9 @@ function About() {
                 Our Company History
               </motion.h2>
               {[
-                "Waterpoints is a leading water and environmental consultancy firm with expertise in electrical engineering services. We are a full-fledged professional engineering company dedicated to providing comprehensive solutions that meet all our clients' engineering service needs.",
+                "MASEA INTEGRATED SERVICES LIMITED is a leading water and environmental consultancy firm with expertise in electrical engineering services. We are a full-fledged professional engineering company dedicated to providing comprehensive solutions that meet all our clients' engineering service needs.",
                 "Our core competency lies in water management, environmental compliance, and electrical system design and installation. We are committed to delivering quality services while minimizing costs for our clients without compromising safety and environmental standards.",
-                "Located strategically to serve clients across Nigeria and beyond, Waterpoints combines technical expertise with innovative solutions to address the complex challenges of water resource management, environmental sustainability, and electrical infrastructure."
+                "Located strategically to serve clients across Nigeria and beyond, MASEA INTEGRATED SERVICES LIMITED combines technical expertise with innovative solutions to address the complex challenges of water resource management, environmental sustainability, and electrical infrastructure."
               ].map((text, i) => (
                 <motion.p 
                   key={i}
