@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import companyImage from '../assets/logo.png';
 import aboutHero from '../assets/logo2.png';
 
 function About() {
@@ -68,7 +67,7 @@ function About() {
         transition={{ duration: 0.6 }}
       >
         <div className="max-w-7xl mx-auto px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="max-w-4xl mx-auto">
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -100,22 +99,6 @@ function About() {
                   {text}
                 </motion.p>
               ))}
-            </motion.div>
-            
-            <motion.div 
-              className="w-full"
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              <motion.div 
-                className="w-full h-96 rounded-lg flex items-center justify-center text-xl overflow-hidden"
-                whileHover={{ scale: 1.02, rotate: 1 }}
-                transition={{ type: 'spring', stiffness: 300 }}
-              >
-                <img src={companyImage} alt="Company Image" className="w-full h-full object-cover rounded-lg" />
-              </motion.div>
             </motion.div>
           </div>
         </div>

@@ -32,7 +32,7 @@ function Footer() {
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.6 }}
     >
-      <div className="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         <motion.div
           variants={itemVariants}
           initial="hidden"
@@ -44,7 +44,6 @@ function Footer() {
             {[
               { to: '/', label: 'Home' },
               { to: '/about', label: 'About us' },
-              { to: '/projects', label: 'Projects Portfolio' },
               { to: '/contact', label: 'Contact' }
             ].map((link, i) => (
               <motion.li 
@@ -130,33 +129,6 @@ function Footer() {
               <strong>{info.label}</strong> {info.value}
             </motion.p>
           ))}
-        </motion.div>
-
-        <motion.div
-          variants={itemVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          <h3 className="mb-4 text-primary text-xl font-semibold">Follow Us</h3>
-          <div className="flex gap-4 flex-wrap">
-            {['Facebook', 'Twitter', 'LinkedIn', 'Instagram'].map((social, i) => (
-              <motion.a
-                key={social}
-                href="#"
-                aria-label={social}
-                className="px-4 py-2 bg-gray-800 rounded-md text-gray-300 no-underline hover:bg-primary transition-colors"
-                initial={{ opacity: 0, scale: 0 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, type: 'spring', stiffness: 200 }}
-                whileHover={{ scale: 1.1, y: -3 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                {social}
-              </motion.a>
-            ))}
-          </div>
         </motion.div>
       </div>
 
