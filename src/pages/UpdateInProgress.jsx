@@ -11,12 +11,12 @@ function UpdateInProgress() {
             Our website is being updated
           </h1>
           <p className="mt-6 max-w-xl text-lg sm:text-xl leading-relaxed text-blue-100">
-            The new site is on its way. For water, environmental and electrical
-            engineering enquiries, please contact us directly.
+            The new site is on its way. For IT services enquiries, please contact
+            us directly.
           </p>
         </div>
 
-        {/* A water wave that turns into an electrical pulse: the two sides of the business */}
+        {/* An analogue wave that turns into a digital signal */}
         <svg
           className="mt-12 block w-full h-20 sm:h-32"
           viewBox="0 0 1200 120"
@@ -31,7 +31,7 @@ function UpdateInProgress() {
             </linearGradient>
           </defs>
           <path
-            d="M0 60 Q50 10 100 60 T200 60 T300 60 T400 60 T500 60 T600 60 H700 L725 20 L765 108 L800 8 L835 84 L855 60 H1200"
+            d="M0 60 Q50 10 100 60 T200 60 T300 60 T400 60 T500 60 T600 60 V20 H680 V100 H720 V20 H800 V100 H840 V20 H880 V100 H980 V20 H1020 V100 H1100 V20 H1200"
             stroke="url(#line)"
             strokeWidth="3"
             strokeLinejoin="round"
