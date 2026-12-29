@@ -1,52 +1,8 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import waterHero from '../assets/hero1.jpg';
-import waterCta from '../assets/hero2.jpeg';
+import signalBg from '../assets/signal-bg.svg';
 
-function WaterEnvironmental() {
-  const services = [
-    {
-      icon: '',
-      title: 'Water Quality Assessment & Testing',
-      description: 'Comprehensive water quality analysis and testing services to ensure compliance with national and international standards. We provide detailed reports and recommendations for water treatment and management.'
-    },
-    {
-      icon: '',
-      title: 'Water Resource Management',
-      description: 'Strategic planning and management of water resources including groundwater assessment, surface water management, and water conservation strategies.'
-    },
-    {
-      icon: '',
-      title: 'Environmental Impact Assessment (EIA)',
-      description: 'Comprehensive environmental impact assessments for projects to ensure compliance with environmental regulations and sustainable development practices.'
-    },
-    {
-      icon: '',
-      title: 'Wastewater Treatment & Management',
-      description: 'Design, installation, and maintenance of wastewater treatment systems. We provide solutions for industrial and municipal wastewater management.'
-    },
-    {
-      icon: '',
-      title: 'Environmental Compliance & Auditing',
-      description: 'Environmental compliance audits and regulatory support to help organizations meet environmental standards and avoid penalties.'
-    },
-    {
-      icon: '',
-      title: 'Environmental Monitoring',
-      description: 'Continuous monitoring of environmental parameters including air quality, water quality, and soil contamination to ensure ongoing compliance.'
-    },
-    {
-      icon: '',
-      title: 'Sustainability Consulting',
-      description: 'Development of sustainability strategies and implementation of green practices to reduce environmental impact and improve resource efficiency.'
-    },
-    {
-      icon: '',
-      title: 'Environmental Permitting',
-      description: 'Assistance with environmental permits and regulatory approvals for projects requiring environmental clearance.'
-    }
-  ];
-
+function ServicePage({ service }) {
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -77,7 +33,7 @@ function WaterEnvironmental() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
         style={{
-          backgroundImage: `url(${waterHero})`,
+          backgroundImage: `url("${signalBg}")`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat'
@@ -91,7 +47,7 @@ function WaterEnvironmental() {
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
           >
-            Water & Environmental Consultancy
+            {service.name}
           </motion.h1>
           <motion.p 
             className="text-xl md:text-2xl opacity-90"
@@ -99,7 +55,7 @@ function WaterEnvironmental() {
             animate={{ opacity: 0.9 }}
             transition={{ delay: 0.4 }}
           >
-            Comprehensive solutions for water management and environmental compliance
+            {service.summary}
           </motion.p>
         </div>
       </motion.section>
@@ -120,13 +76,10 @@ function WaterEnvironmental() {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-4xl md:text-5xl text-gray-800 mb-6">
-              Our Water & Environmental Services
+              What We Do
             </h2>
             <p className="text-gray-600 leading-relaxed text-lg">
-              We provide comprehensive water and environmental consultancy services to help organizations 
-              manage water resources effectively, ensure environmental compliance, and implement sustainable 
-              practices. Our team of experts combines technical knowledge with practical experience to deliver 
-              solutions that meet regulatory requirements and environmental standards.
+              {service.intro}
             </p>
           </motion.div>
 
@@ -137,10 +90,10 @@ function WaterEnvironmental() {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            {services.map((service, index) => (
+            {service.items.map((item) => (
               <motion.div
-                key={index}
-                className="bg-gray-50 p-10 rounded-lg  border-primary"
+                key={item.title}
+                className="bg-gray-50 p-10 rounded-lg"
                 variants={itemVariants}
                 whileHover={{ 
                   y: -10, 
@@ -149,26 +102,12 @@ function WaterEnvironmental() {
                 }}
                 transition={{ type: 'spring', stiffness: 300 }}
               >
-                <motion.div 
-                  className="text-5xl mb-4"
-                  animate={{ 
-                    rotate: [0, 5, -5, 0],
-                    scale: [1, 1.1, 1]
-                  }}
-                  transition={{ 
-                    duration: 2,
-                    repeat: Infinity,
-                    repeatDelay: 3,
-                    delay: index * 0.2
-                  }}
-                >
-                  {service.icon}
-                </motion.div>
+                <item.icon className="w-10 h-10 mb-5 text-primary" strokeWidth={1.75} aria-hidden="true" />
                 <h3 className="text-2xl text-gray-800 mb-4">
-                  {service.title}
+                  {item.title}
                 </h3>
                 <p className="text-gray-600 leading-relaxed">
-                  {service.description}
+                  {item.description}
                 </p>
               </motion.div>
             ))}
@@ -183,7 +122,7 @@ function WaterEnvironmental() {
         viewport={{ once: true, margin: '-100px' }}
         transition={{ duration: 0.6 }}
         style={{
-          backgroundImage: `url(${waterCta})`,
+          backgroundImage: `url("${signalBg}")`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat'
@@ -198,7 +137,7 @@ function WaterEnvironmental() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            Need Water or Environmental Consultancy Services?
+            {service.cta}
           </motion.h2>
           <motion.p 
             className="text-xl mb-8 opacity-90"
@@ -234,4 +173,4 @@ function WaterEnvironmental() {
   );
 }
 
-export default WaterEnvironmental;
+export default ServicePage;

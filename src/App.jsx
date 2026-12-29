@@ -1,13 +1,13 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import About from './pages/About';
-import WaterEnvironmental from './pages/WaterEnvironmental';
-import Electrical from './pages/Electrical';
+import ServicePage from './pages/ServicePage';
 // import Projects from './pages/Projects';
 import Contact from './pages/Contact';
+import { services } from './data/services';
 import './index.css';
 
 function AnimatedRoutes() {
@@ -65,32 +65,22 @@ function AnimatedRoutes() {
             </motion.div>
           } 
         />
-        <Route 
-          path="/services/water-environmental" 
-          element={
-            <motion.div
-              variants={pageVariants}
-              initial="initial"
-              animate="animate"
-              exit="exit"
-            >
-              <WaterEnvironmental />
-            </motion.div>
-          } 
-        />
-        <Route 
-          path="/services/electrical" 
-          element={
-            <motion.div
-              variants={pageVariants}
-              initial="initial"
-              animate="animate"
-              exit="exit"
-            >
-              <Electrical />
-            </motion.div>
-          } 
-        />
+        {services.map((service) => (
+          <Route
+            key={service.path}
+            path={service.path}
+            element={
+              <motion.div
+                variants={pageVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+              >
+                <ServicePage service={service} />
+              </motion.div>
+            }
+          />
+        ))}
         {/* <Route 
           path="/projects" 
           element={
@@ -117,6 +107,7 @@ function AnimatedRoutes() {
             </motion.div>
           } 
         />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AnimatePresence>
   );

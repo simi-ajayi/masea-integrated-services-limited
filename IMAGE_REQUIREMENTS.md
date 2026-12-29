@@ -3,23 +3,12 @@
 The following background images are needed in the `src/assets/` directory:
 
 ## Home Page
-- `hero1.jpg` - First hero carousel slide
-- `hero2.jpg` - Second hero carousel slide
-- `hero3.jpg` - Third hero carousel slide
-- `hero4.jpg` - Fourth hero carousel slide
-- `hero5.jpg` - Fifth hero carousel slide
-- `cta-bg.jpg` - Call-to-action section background
+- `signal-bg.svg` - Software and IT support slides
+- `hero3.jpeg` - Third hero carousel slide
+- `hero5.png` - Fourth hero carousel slide
 
-## About Page
-- `about-hero.jpg` - About page hero section
-
-## Water & Environmental Services Page
-- `water-hero.jpg` - Hero section background
-- `water-cta.jpg` - Call-to-action section background
-
-## Electrical Services Page
-- `electrical-hero.jpg` - Hero section background
-- `electrical-cta.jpg` - Call-to-action section background
+## About and Service Pages
+- `signal-bg.svg` - Hero and call-to-action backgrounds
 
 ## Projects Page
 - `projects-hero.jpg` - Hero section background

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none">
+  <path fill="#00264d" d="M0 0h1600v900H0z"/>
+  <g stroke-width="3" stroke-linejoin="round">
+    <path stroke="#4da6ff" d="M0 180Q50 120 100 180T200 180T300 180T400 180T500 180T600 180T700 180T800 180"/>
+    <path stroke="#ffc933" d="M800 180V130H880V230H930V130H1040V230H1080V130H1130V230H1260V130H1310V230H1410V130H1600"/>
+    <path stroke="#4da6ff" opacity=".5" d="M0 740Q50 680 100 740T200 740T300 740T400 740T500 740T600 740"/>
+    <path stroke="#4da6ff" opacity=".5" d="M600 740V690H700V790H740V690H790V790H900V690H940V790H1060V690H1110V790H1160V690H1300V790H1350V690H1450V790H1600"/>
+  </g>
+</svg>

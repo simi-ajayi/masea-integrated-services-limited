@@ -138,7 +138,7 @@ function Contact() {
             animate={{ opacity: 0.9 }}
             transition={{ delay: 0.4 }}
           >
-            Get in touch with our team for professional engineering solutions
+            Talk to our team about your IT needs
           </motion.p>
         </div>
       </motion.section>
@@ -175,8 +175,8 @@ function Contact() {
                 viewport={{ once: true }}
                 transition={{ delay: 0.3 }}
               >
-                We're here to help you with all your water, environmental, and electrical engineering 
-                needs. Reach out to us through any of the following channels.
+                We're here to help with software, websites, networks and IT support. Reach out to us 
+                through any of the following channels.
               </motion.p>
 
               {contactInfo.map((info, index) => (

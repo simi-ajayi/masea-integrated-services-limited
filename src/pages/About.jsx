@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import aboutHero from '../assets/logo2.png';
+import signalBg from '../assets/signal-bg.svg';
 
 function About() {
   const containerVariants = {
@@ -32,7 +32,7 @@ function About() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
         style={{
-          backgroundImage: `url(${aboutHero})`,
+          backgroundImage: `url("${signalBg}")`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat'
@@ -54,7 +54,7 @@ function About() {
             animate={{ opacity: 0.9 }}
             transition={{ delay: 0.4 }}
           >
-            Leading the way in water, environmental, and electrical engineering solutions
+            Software, websites, networks and IT support
           </motion.p>
         </div>
       </motion.section>
@@ -84,9 +84,9 @@ function About() {
                 Our Company History
               </motion.h2>
               {[
-                "MASEA INTEGRATED SERVICES LIMITED is a leading water and environmental consultancy firm with expertise in electrical engineering services. We are a full-fledged professional engineering company dedicated to providing comprehensive solutions that meet all our clients' engineering service needs.",
-                "Our core competency lies in water management, environmental compliance, and electrical system design and installation. We are committed to delivering quality services while minimizing costs for our clients without compromising safety and environmental standards.",
-                "Located strategically to serve clients across Nigeria and beyond, MASEA INTEGRATED SERVICES LIMITED combines technical expertise with innovative solutions to address the complex challenges of water resource management, environmental sustainability, and electrical infrastructure."
+                "MASEA INTEGRATED SERVICES LIMITED is an IT services company. We help organisations choose, build and look after the technology they rely on every day.",
+                "Our work covers two areas: software and web development, and IT support and networking. We are committed to delivering quality services while keeping costs down for our clients, without cutting corners on security or reliability.",
+                "We are based in Ado Ekiti, Ekiti State, and serve clients across Nigeria."
               ].map((text, i) => (
                 <motion.p 
                   key={i}
@@ -130,8 +130,8 @@ function About() {
           >
             {[
               { title: 'Excellence', text: 'We strive for excellence in every project, ensuring the highest quality standards in all our services.' },
-              { title: 'Innovation', text: 'We leverage cutting-edge technology and innovative solutions to solve complex engineering challenges.' },
-              { title: 'Sustainability', text: 'We are committed to environmental sustainability and responsible resource management.' },
+              { title: 'Innovation', text: 'We leverage cutting-edge technology and innovative solutions to solve practical business problems.' },
+              { title: 'Reliability', text: 'We build and maintain systems that people can depend on, and we stay available after the work is done.' },
               { title: 'Integrity', text: 'We conduct our business with the highest level of integrity and ethical standards.' }
             ].map((value, i) => (
               <motion.div
@@ -186,9 +186,8 @@ function About() {
                 Our Mission
               </motion.h2>
               <p className="text-gray-600 leading-relaxed text-lg">
-                To provide innovative, cost-effective, and sustainable water, environmental, and electrical 
-                engineering solutions that exceed client expectations while contributing to environmental 
-                conservation and community development.
+                To provide dependable, cost-effective IT services that solve real problems for our clients 
+                and help their organisations work better.
               </p>
             </motion.div>
             <motion.div
@@ -208,8 +207,8 @@ function About() {
                 Our Vision
               </motion.h2>
               <p className="text-gray-600 leading-relaxed text-lg">
-                To be the leading water and environmental consultancy firm in Africa, recognized for 
-                excellence, innovation, and commitment to sustainable development.
+                To be a leading IT services company in Africa, recognised for excellence, innovation and 
+                integrity.
               </p>
             </motion.div>
           </div>

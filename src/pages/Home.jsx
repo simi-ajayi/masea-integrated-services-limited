@@ -1,11 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-// Import background images - replace these with your actual images
-import hero1 from '../assets/hero1.jpg';
-import hero2 from '../assets/hero2.jpeg';
+import { services } from '../data/services';
+import signalBg from '../assets/signal-bg.svg';
 import hero3 from '../assets/hero3.jpeg';
-import hero4 from '../assets/hero4.webp';
 import hero5 from '../assets/hero5.png';
 // import ctaBg from '../assets/cta-bg.jpg';
 
@@ -13,28 +11,22 @@ function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const slides = [
     {
-      subtitle: 'WE PROVIDE UNMATCHED',
-      title: 'INNOVATIVE WATER SOLUTIONS',
-      link: '/services/water-environmental',
-      image: hero1
+      subtitle: 'WE DESIGN AND BUILD',
+      title: 'WEBSITES AND BUSINESS SOFTWARE',
+      link: '/services/software-web',
+      image: signalBg
     },
     {
-      subtitle: 'WE PROVIDE THE BEST',
-      title: 'ENVIRONMENTAL CONSULTANCY SERVICES',
-      link: '/services/water-environmental',
-      image: hero2
+      subtitle: 'WE SET UP AND SUPPORT',
+      title: 'NETWORKS, CLOUD AND OFFICE IT',
+      link: '/services/it-support',
+      image: signalBg
     },
     {
       subtitle: 'PROVIDING CLIENTS WITH',
-      title: 'COST EFFECTIVE ENGINEERING SOLUTIONS',
-      link: '/services/water-environmental',
+      title: 'COST EFFECTIVE IT SOLUTIONS',
+      link: '/about',
       image: hero3
-    },
-    {
-      subtitle: 'WE DESIGN AND INSTALL',
-      title: 'EFFICIENT ELECTRICAL SYSTEMS',
-      link: '/services/electrical',
-      image: hero4
     },
     {
       subtitle: 'WE PROVIDE',
@@ -94,7 +86,7 @@ function Home() {
                 transition={{ duration: 0.8, ease: 'easeInOut' }}
                 className="absolute inset-0 flex items-center justify-center"
                 style={{
-                  backgroundImage: `url(${slide.image})`,
+                  backgroundImage: `url("${slide.image}")`,
                   backgroundSize: 'cover',
                   backgroundPosition: 'center',
                   backgroundRepeat: 'no-repeat'
@@ -191,7 +183,7 @@ function Home() {
               className="text-4xl md:text-5xl font-semibold text-gray-800 mb-8 leading-tight"
               variants={itemVariants}
             >
-        Specialists in water management, environmental compliance, and electrical engineering.
+              Software, websites, networks and IT support for your organisation.
             </motion.h2>
             <motion.div variants={itemVariants}>
               <Link 
@@ -241,12 +233,10 @@ function Home() {
                 viewport={{ once: true }}
                 transition={{ delay: 0.4 }}
               >
-                MASEA INTEGRATED SERVICES LIMITED is a leading water and environmental consultancy firm with expertise 
-                in electrical engineering services. We specialize in providing comprehensive solutions 
-                for water management, environmental compliance, and electrical system design and installation. 
-                Our team of experienced professionals is dedicated to delivering quality services that meet 
-                all our clients' engineering needs while minimizing costs without compromising safety and 
-                environmental standards.
+                MASEA INTEGRATED SERVICES LIMITED is an IT services company based in Ado Ekiti. We build 
+                websites and business software, and we set up and support the networks, computers and 
+                cloud services that organisations depend on. We aim to deliver quality work while keeping 
+                costs down, without cutting corners on security or reliability.
               </motion.p>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -291,22 +281,9 @@ function Home() {
             Services
           </motion.h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {[
-              {
-                icon: '',
-                title: 'Water & Environmental Consultancy',
-                description: 'Comprehensive water management and environmental compliance services',
-                link: '/services/water-environmental'
-              },
-              {
-                icon: '',
-                title: 'Electrical Services',
-                description: 'Professional electrical system design, installation, and maintenance',
-                link: '/services/electrical'
-              }
-            ].map((service, index) => (
+            {services.map((service, index) => (
               <motion.div
-                key={index}
+                key={service.path}
                 className="bg-white p-10 rounded-lg shadow-md text-center"
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -318,28 +295,14 @@ function Home() {
                   boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)'
                 }}
               >
-                <motion.div 
-                  className="text-6xl mb-6"
-                  animate={{ 
-                    rotate: [0, 10, -10, 0],
-                    scale: [1, 1.1, 1]
-                  }}
-                  transition={{ 
-                    duration: 2,
-                    repeat: Infinity,
-                    repeatDelay: 3
-                  }}
-                >
-                  {service.icon}
-                </motion.div>
                 <h3 className="text-2xl text-gray-800 mb-4">
-                  {service.title}
+                  {service.name}
                 </h3>
                 <p className="text-gray-600 leading-relaxed mb-6">
-                  {service.description}
+                  {service.summary}
                 </p>
                 <Link 
-                  to={service.link} 
+                  to={service.path} 
                   className="text-primary font-semibold no-underline"
                 >
                   <motion.span
@@ -378,7 +341,7 @@ function Home() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            Get Professional Engineering Solutions
+            Tell Us What You Need
           </motion.h2>
           <motion.p 
             className="text-xl mb-8 opacity-90"

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { services } from '../data/services';
 
 function Footer() {
   const containerVariants = {
@@ -78,12 +79,9 @@ function Footer() {
         >
           <h3 className="mb-4 text-primary text-xl font-semibold">Services</h3>
           <ul className="list-none p-0 m-0">
-            {[
-              { to: '/services/water-environmental', label: 'Water & Environmental Consultancy' },
-              { to: '/services/electrical', label: 'Electrical Services' }
-            ].map((link, i) => (
+            {services.map((service, i) => (
               <motion.li 
-                key={link.to}
+                key={service.path}
                 className="mb-2"
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -91,14 +89,14 @@ function Footer() {
                 transition={{ delay: i * 0.1 }}
               >
                 <Link 
-                  to={link.to} 
+                  to={service.path} 
                   className="text-gray-300 no-underline hover:text-primary transition-colors"
                 >
                   <motion.span
                     whileHover={{ x: 5 }}
                     className="inline-block"
                   >
-                    {link.label}
+                    {service.name}
                   </motion.span>
                 </Link>
               </motion.li>

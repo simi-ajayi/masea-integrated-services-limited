@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import logo from '../assets/logo2.png';
 import { ChevronDown } from 'lucide-react';
+import { services } from '../data/services';
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -109,30 +110,21 @@ function Header() {
                   exit={{ opacity: 0, y: -10 }}
                   className="absolute top-full left-0 bg-white shadow-lg rounded-md py-2 min-w-[250px] mt-2"
                 >
-                  <motion.div
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.1 }}
-                  >
-                    <Link 
-                      to="/services/water-environmental" 
-                      className="block px-6 py-3 text-gray-800 no-underline hover:bg-blue-50 hover:text-primary transition-colors"
+                  {services.map((service, i) => (
+                    <motion.div
+                      key={service.path}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.1 + i * 0.05 }}
                     >
-                      Water & Environmental Consultancy
-                    </Link>
-                  </motion.div>
-                  <motion.div
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.15 }}
-                  >
-                    <Link 
-                      to="/services/electrical" 
-                      className="block px-6 py-3 text-gray-800 no-underline hover:bg-blue-50 hover:text-primary transition-colors"
-                    >
-                      Electrical Services
-                    </Link>
-                  </motion.div>
+                      <Link
+                        to={service.path}
+                        className="block px-6 py-3 text-gray-800 no-underline hover:bg-blue-50 hover:text-primary transition-colors"
+                      >
+                        {service.name}
+                      </Link>
+                    </motion.div>
+                  ))}
                 </motion.div>
               )}
             </AnimatePresence>
@@ -197,8 +189,7 @@ function Header() {
                   // { to: '/projects', label: 'Projects Portfolio' },
                   { to: '/', label: 'Home' },
                   { to: '/about', label: 'About us' },
-                  { to: '/services/water-environmental', label: 'Water & Environmental' },
-                  { to: '/services/electrical', label: 'Electrical Services' },
+                  ...services.map((service) => ({ to: service.path, label: service.name })),
                   { to: '/contact', label: 'Contact' }
                 ].map((item, i) => (
                   <motion.div
