@@ -10,10 +10,6 @@ The following background images are needed in the `src/assets/` directory:
 ## About and Service Pages
 - `signal-bg.svg` - Hero and call-to-action backgrounds
 
-## Projects Page
-- `projects-hero.jpg` - Hero section background
-- `projects-cta.jpg` - Call-to-action section background
-
 ## Contact Page
 - `contact-hero.jpg` - Hero section background
 

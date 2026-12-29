@@ -5,7 +5,6 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import About from './pages/About';
 import ServicePage from './pages/ServicePage';
-// import Projects from './pages/Projects';
 import Contact from './pages/Contact';
 import { services } from './data/services';
 import './index.css';
@@ -81,19 +80,6 @@ function AnimatedRoutes() {
             }
           />
         ))}
-        {/* <Route 
-          path="/projects" 
-          element={
-            <motion.div
-              variants={pageVariants}
-              initial="initial"
-              animate="animate"
-              exit="exit"
-            >
-              <Projects />
-            </motion.div>
-          } 
-        /> */}
         <Route 
           path="/contact" 
           element={

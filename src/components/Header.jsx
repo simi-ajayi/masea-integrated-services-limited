@@ -186,7 +186,6 @@ function Header() {
                 className="fixed top-0 right-0 w-1/2 h-full bg-white shadow-2xl z-50 md:hidden flex flex-col py-20 px-8"
               >
                 {[
-                  // { to: '/projects', label: 'Projects Portfolio' },
                   { to: '/', label: 'Home' },
                   { to: '/about', label: 'About us' },
                   ...services.map((service) => ({ to: service.path, label: service.name })),
