@@ -3,15 +3,18 @@
 The following background images are needed in the `src/assets/` directory:
 
 ## Home Page
-- `signal-bg.svg` - Software and IT support slides
-- `hero3.jpeg` - Third hero carousel slide
-- `hero5.png` - Fourth hero carousel slide
+Carousel photos are in `src/assets/hero/`, each at 1000px and 2000px wide. All are
+from Unsplash under the Unsplash License (free for commercial use):
+- `software` - https://unsplash.com/photos/gTs2w7bu3Qo
+- `network` - https://unsplash.com/photos/s0XabTAKvak
+- `support` - https://unsplash.com/photos/glRqyWJgUeY
+- `advice` - https://unsplash.com/photos/dfmsZyFVi_I
 
 ## About and Service Pages
 - `signal-bg.svg` - Hero and call-to-action backgrounds
 
 ## Contact Page
-- `contact-hero.jpg` - Hero section background
+- Reuses the `network` photo from `src/assets/hero/`
 
 ## Image Specifications
 - Recommended size: 1920x1080px or larger

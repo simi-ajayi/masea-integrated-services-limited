@@ -4,3 +4,37 @@
   --color-primary: #0066cc;
   --color-primary-dark: #004499;
 }
+
+body {
+  background: #fff;
+}
+
+/* Home page carousel. The progress line is also the slide timer. */
+.hero-progress {
+  animation: hero-progress 7s linear forwards;
+}
+
+.hero:has(.hero-copy a:hover, .hero-copy a:focus-visible) .hero-progress {
+  animation-play-state: paused;
+}
+
+.hero a:focus-visible,
+.hero button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy {
+    animation: hero-copy 0.7s ease-out;
+  }
+
+  @keyframes hero-copy {
+    from { opacity: 0; transform: translateY(16px); }
+  }
+}
