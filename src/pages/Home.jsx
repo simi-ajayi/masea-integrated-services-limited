@@ -1,251 +1,108 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { ArrowRight, Check } from 'lucide-react';
+import CallToAction from '../components/CallToAction';
 import HeroCarousel from '../components/HeroCarousel';
+import Photo from '../components/Photo';
+import { colleagues } from '../data/photos';
 import { services } from '../data/services';
 
+const steps = [
+  { title: 'Talk', text: 'You tell us what is not working, or what you want to build.' },
+  { title: 'Agree', text: 'We set out the work, the cost and the timing before anything starts.' },
+  { title: 'Deliver', text: 'We build or install it, and show you progress along the way.' },
+  { title: 'Support', text: 'We stay available to fix, update and improve it.' },
+];
+
 function Home() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        type: 'spring',
-        stiffness: 100
-      }
-    }
-  };
-
   return (
-    <motion.div 
-      className="w-full"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-    >
+    <>
       <HeroCarousel />
 
-      {/* About Section */}
-      <motion.section 
-        className="py-20 bg-gray-50"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: '-100px' }}
-        transition={{ duration: 0.6 }}
-      >
-        <div className="max-w-7xl mx-auto px-8">
-          <motion.div 
-            className="text-center mb-16"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
+      <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 sm:px-8 sm:py-28 lg:grid-cols-2 lg:gap-20">
+        <Photo
+          photo={colleagues}
+          sizes="(min-width: 1024px) 600px, 100vw"
+          className="aspect-4/3 w-full object-cover"
+        />
+        <div>
+          <h2 className="text-3xl font-semibold leading-tight tracking-tight text-balance text-slate-900 sm:text-4xl lg:text-5xl">
+            One company for your software and the systems it runs on
+          </h2>
+          <p className="mt-6 text-lg leading-relaxed text-slate-600">
+            MASEA is an IT services company based in Ado Ekiti. We build websites and business
+            software, and we set up and support the networks, computers and cloud services that
+            organisations depend on.
+          </p>
+          <p className="mt-4 text-lg leading-relaxed text-slate-600">
+            We keep costs down without cutting corners on security or reliability.
+          </p>
+          <Link
+            to="/about"
+            className="mt-8 inline-flex items-center gap-2 py-2 text-lg font-semibold text-primary underline-offset-4 hover:underline"
           >
-            <motion.h2 
-              className="text-4xl md:text-5xl font-semibold text-gray-800 mb-8 leading-tight"
-              variants={itemVariants}
-            >
-              Software, websites, networks and IT support for your organisation.
-            </motion.h2>
-            <motion.div variants={itemVariants}>
-              <Link 
-                to="/contact" 
-                className="inline-block px-10 py-4 bg-white border-2 border-primary text-primary rounded-md font-semibold uppercase tracking-wide"
-              >
-                <motion.span
-                  whileHover={{ scale: 1.05, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="block"
-                >
-                  Get Quote
-                </motion.span>
-              </Link>
-            </motion.div>
-          </motion.div>
-          
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="max-w-4xl mx-auto">
-              <motion.h3 
-                className="text-primary text-base uppercase tracking-wide mb-2"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-              >
-                Who we are
-              </motion.h3>
-              <motion.h2 
-                className="text-3xl md:text-4xl text-gray-800 mb-6"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3 }}
-              >
-                Our Company History
-              </motion.h2>
-              <motion.p 
-                className="text-gray-600 leading-relaxed mb-8 text-lg"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.4 }}
-              >
-                MASEA INTEGRATED SERVICES LIMITED is an IT services company based in Ado Ekiti. We build 
-                websites and business software, and we set up and support the networks, computers and 
-                cloud services that organisations depend on. We aim to deliver quality work while keeping 
-                costs down, without cutting corners on security or reliability.
-              </motion.p>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.5 }}
-              >
-                <Link 
-                  to="/about" 
-                  className="inline-block px-8 py-3.5 bg-transparent text-primary border-2 border-primary rounded-md font-semibold"
-                >
-                  <motion.span
-                    // whileHover={{ scale: 1.05, backgroundColor: '#0066cc', color: 'white' }}
-                    whileTap={{ scale: 0.95 }}
-                    className="block px-8 py-3.5 rounded-md"
-                  >
-                    Learn More
-                  </motion.span>
-                </Link>
-              </motion.div>
-            </div>
-          </motion.div>
+            About MASEA
+            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          </Link>
         </div>
-      </motion.section>
+      </section>
 
-      {/* Services Section */}
-      <motion.section 
-        className="py-20 bg-white"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: '-100px' }}
-        transition={{ duration: 0.6 }}
-      >
-        <div className="max-w-7xl mx-auto px-8">
-          <motion.h2 
-            className="text-4xl md:text-5xl text-gray-800 text-center mb-12"
-            initial={{ opacity: 0, y: -30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            Services
-          </motion.h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {services.map((service, index) => (
-              <motion.div
-                key={service.path}
-                className="bg-white p-10 rounded-lg shadow-md text-center"
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.2, duration: 0.6 }}
-                whileHover={{ 
-                  y: -10, 
-                  scale: 1.02,
-                  boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)'
-                }}
-              >
-                <h3 className="text-2xl text-gray-800 mb-4">
-                  {service.name}
-                </h3>
-                <p className="text-gray-600 leading-relaxed mb-6">
-                  {service.summary}
-                </p>
-                <Link 
-                  to={service.path} 
-                  className="text-primary font-semibold no-underline"
-                >
-                  <motion.span
-                    whileHover={{ x: 5 }}
-                    className="inline-block"
+      <section className="bg-slate-100">
+        <div className="mx-auto max-w-7xl px-6 py-20 sm:px-8 sm:py-28">
+          <h2 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+            What we do
+          </h2>
+          <div className="mt-12 grid gap-8 lg:grid-cols-2">
+            {services.map((service) => (
+              <article key={service.path} className="flex flex-col bg-white">
+                <Photo
+                  photo={service.photo}
+                  sizes="(min-width: 1024px) 600px, 100vw"
+                  className="aspect-video w-full object-cover"
+                />
+                <div className="flex flex-1 flex-col p-7 sm:p-10">
+                  <h3 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+                    {service.name}
+                  </h3>
+                  <ul className="mt-6 mb-8 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                    {service.items.map((item) => (
+                      <li key={item.title} className="flex gap-3 text-slate-700">
+                        <Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                        {item.title}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    to={service.path}
+                    className="mt-auto inline-flex items-center gap-2 self-start border border-slate-400 px-6 py-3 font-semibold text-slate-900 transition-colors hover:border-primary hover:bg-primary hover:text-white"
                   >
-                    Learn More →
-                  </motion.span>
-                </Link>
-              </motion.div>
+                    View {service.name}
+                  </Link>
+                </div>
+              </article>
             ))}
           </div>
         </div>
-      </motion.section>
+      </section>
 
-      {/* CTA Section */}
-      <motion.section 
-        className="py-20 text-white text-center relative overflow-hidden"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: '-100px' }}
-        transition={{ duration: 0.6 }}
-        style={{
-          // backgroundImage: `url(${ctaBg})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
-        }}
-      >
-        <div className="absolute inset-0 bg-primary/80"></div>
-        <div className="max-w-7xl mx-auto px-8 relative z-10">
-          <motion.h2 
-            className="text-4xl md:text-5xl mb-4"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            Tell Us What You Need
-          </motion.h2>
-          <motion.p 
-            className="text-xl mb-8 opacity-90"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 0.9 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-          >
-            Contact us today for a consultation
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4, type: 'spring', stiffness: 200 }}
-          >
-            <Link 
-              to="/contact" 
-              className="inline-block px-10 py-4 bg-white text-primary rounded-md font-semibold uppercase tracking-wide"
-            >
-              <motion.span
-                whileHover={{ scale: 1.1, y: -3 }}
-                whileTap={{ scale: 0.95 }}
-                className="block"
-              >
-                Get Quote
-              </motion.span>
-            </Link>
-          </motion.div>
+      <section className="bg-navy text-white">
+        <div className="mx-auto max-w-7xl px-6 py-20 sm:px-8 sm:py-28">
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">How we work with you</h2>
+          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {steps.map((step, index) => (
+              <li key={step.title} className="border-t-2 border-white/30 pt-6">
+                <h3 className="text-2xl font-semibold">
+                  <span className="mr-3 text-[#7ab8ff]">{index + 1}</span>
+                  {step.title}
+                </h3>
+                <p className="mt-3 text-lg leading-relaxed text-slate-300">{step.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-      </motion.section>
-    </motion.div>
+      </section>
+
+      <CallToAction title="Have a project, or a problem that needs fixing?" />
+    </>
   );
 }
 

@@ -1,145 +1,58 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import Brand from './Brand';
+import { contact } from '../data/contact';
 import { services } from '../data/services';
 
-function Footer() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
+const linkClass = 'inline-block py-1.5 text-slate-300 underline-offset-4 transition-colors hover:text-white hover:underline';
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        type: 'spring',
-        stiffness: 100
-      }
-    }
-  };
-
+function LinkList({ title, links }) {
   return (
-    <motion.footer 
-      className="bg-gray-900 text-white py-12"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.6 }}
-    >
-      <div className="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <motion.div
-          variants={itemVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          <h3 className="mb-4 text-primary text-xl font-semibold">Quick Links</h3>
-          <ul className="list-none p-0 m-0">
-            {[
-              { to: '/', label: 'Home' },
-              { to: '/about', label: 'About us' },
-              { to: '/contact', label: 'Contact' }
-            ].map((link, i) => (
-              <motion.li 
-                key={link.to}
-                className="mb-2"
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-              >
-                <Link 
-                  to={link.to} 
-                  className="text-gray-300 no-underline hover:text-primary transition-colors"
-                >
-                  <motion.span
-                    whileHover={{ x: 5 }}
-                    className="inline-block"
-                  >
-                    {link.label}
-                  </motion.span>
-                </Link>
-              </motion.li>
-            ))}
-          </ul>
-        </motion.div>
+    <div>
+      <h2 className="mb-3 font-semibold">{title}</h2>
+      <ul>
+        {links.map(({ to, label }) => (
+          <li key={to}>
+            <Link to={to} className={linkClass}>{label}</Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
-        <motion.div
-          variants={itemVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          <h3 className="mb-4 text-primary text-xl font-semibold">Services</h3>
-          <ul className="list-none p-0 m-0">
-            {services.map((service, i) => (
-              <motion.li 
-                key={service.path}
-                className="mb-2"
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-              >
-                <Link 
-                  to={service.path} 
-                  className="text-gray-300 no-underline hover:text-primary transition-colors"
-                >
-                  <motion.span
-                    whileHover={{ x: 5 }}
-                    className="inline-block"
-                  >
-                    {service.name}
-                  </motion.span>
-                </Link>
-              </motion.li>
-            ))}
-          </ul>
-        </motion.div>
-
-        <motion.div
-          variants={itemVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          <h3 className="mb-4 text-primary text-xl font-semibold">Contact Info</h3>
-          {[
-            { label: 'Email:', value: 'info@masea.com.ng' },
-            { label: 'Phone:', value: '08034120108' },
-            { label: 'Address:', value: 'Plot 9/10, Road 10 Olaolu Ajayi Close, GRA 3RD Extension, Ado Ekiti, Ekiti State' }
-          ].map((info, i) => (
-            <motion.p 
-              key={i}
-              className="my-2 text-gray-300 leading-relaxed"
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-            >
-              <strong>{info.label}</strong> {info.value}
-            </motion.p>
-          ))}
-        </motion.div>
+function Footer() {
+  return (
+    <footer className="bg-navy text-white">
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.4fr_1fr_0.7fr_1.4fr]">
+        <div>
+          <Brand light />
+          <p className="mt-5 max-w-xs leading-relaxed text-slate-300">
+            Software, websites, networks and IT support for organisations in Nigeria.
+          </p>
+        </div>
+        <LinkList title="Services" links={services.map(({ path, name }) => ({ to: path, label: name }))} />
+        <LinkList
+          title="Company"
+          links={[
+            { to: '/', label: 'Home' },
+            { to: '/about', label: 'About us' },
+            { to: '/contact', label: 'Contact us' },
+          ]}
+        />
+        <div>
+          <h2 className="mb-3 font-semibold">Contact</h2>
+          <a href={contact.phoneLink} className={linkClass}>{contact.phone}</a>
+          <br />
+          <a href={`mailto:${contact.email}`} className={linkClass}>{contact.email}</a>
+          <p className="mt-1.5 max-w-xs leading-relaxed text-slate-300">{contact.address}</p>
+        </div>
       </div>
-
-      <motion.div 
-        className="max-w-7xl mx-auto mt-8 pt-6 px-8 border-t border-gray-800 text-center text-gray-500"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.4 }}
-      >
-        <p>&copy; {new Date().getFullYear()} MASEA INTEGRATED SERVICES LIMITED. All rights reserved.</p>
-      </motion.div>
-    </motion.footer>
+      <div className="border-t border-white/15">
+        <p className="mx-auto max-w-7xl px-6 py-6 text-sm text-slate-300 sm:px-8">
+          &copy; {new Date().getFullYear()} MASEA INTEGRATED SERVICES LIMITED. All rights reserved.
+        </p>
+      </div>
+    </footer>
   );
 }
 

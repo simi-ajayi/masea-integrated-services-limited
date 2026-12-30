@@ -10,8 +10,12 @@ from Unsplash under the Unsplash License (free for commercial use):
 - `support` - https://unsplash.com/photos/glRqyWJgUeY
 - `advice` - https://unsplash.com/photos/dfmsZyFVi_I
 
-## About and Service Pages
-- `signal-bg.svg` - Hero and call-to-action backgrounds
+## Home, About and Service Pages
+Photos are in `src/assets/photos/`, in the same two sizes and under the same license:
+- `code` - https://unsplash.com/photos/2JDDn7iSGH8
+- `cables` - https://unsplash.com/photos/PSpf_XgOM5w
+- `boardroom` - https://unsplash.com/photos/KAULAzQwxzE
+- `colleagues` - https://unsplash.com/photos/1g96LfUK3lU
 
 ## Contact Page
 - Reuses the `network` photo from `src/assets/hero/`

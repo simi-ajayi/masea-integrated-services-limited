@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
 import { ArrowRight, CircleCheck, LoaderCircle, TriangleAlert } from 'lucide-react';
 import { contact } from '../data/contact';
@@ -113,7 +114,9 @@ function Choices({ name, legend, options, value, onChange, error }) {
 }
 
 function ContactForm() {
-  const [form, setForm] = useState(emptyForm);
+  // Service pages link here with their own topic already chosen.
+  const { state } = useLocation();
+  const [form, setForm] = useState({ ...emptyForm, topic: state?.topic ?? '' });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle, sending, sent, failed
   const formRef = useRef(null);
@@ -261,7 +264,7 @@ function ContactForm() {
         <button
           type="submit"
           disabled={sending}
-          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 bg-primary px-8 py-4 font-semibold text-white transition-colors hover:bg-[#0052a3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-wait disabled:opacity-70 sm:w-auto"
+          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 bg-primary px-8 py-4 font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-wait disabled:opacity-70 sm:w-auto"
         >
           {sending ? 'Sending' : 'Send message'}
           {sending ? (

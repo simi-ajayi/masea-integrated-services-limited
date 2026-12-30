@@ -2,6 +2,7 @@ import {
   Cloud, Code, Database, Globe, GraduationCap, HardDrive, Headset, Mail,
   Monitor, Network, ShieldCheck, ShoppingCart, Smartphone, Wrench,
 } from 'lucide-react';
+import { cables, code } from './photos';
 
 // The one place that lists what MASEA offers. The menus, footer, home page and
 // service pages all read from here.
@@ -9,7 +10,9 @@ export const services = [
   {
     path: '/services/software-web',
     name: 'Software & Web Development',
-    summary: 'Websites, business software and mobile apps built around how you work',
+    photo: code,
+    position: '60% 50%',
+    summary: 'Websites, business software and mobile apps built around how you work.',
     intro:
       'We design and build websites, business software and mobile apps. We start with what you need to get done, agree the scope with you, and support what we build after it goes live.',
     cta: 'Need a website or business software?',
@@ -25,7 +28,9 @@ export const services = [
   {
     path: '/services/it-support',
     name: 'IT Support & Networking',
-    summary: 'Networks, computers, cloud services and security, set up and looked after',
+    photo: cables,
+    position: '50% 20%',
+    summary: 'Networks, computers, cloud services and security, set up and looked after.',
     intro:
       'We set up and look after the technology your organisation runs on, from office networks and computers to email, cloud services and backups.',
     cta: 'Need IT support or a new network?',

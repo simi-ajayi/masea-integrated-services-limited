@@ -68,7 +68,7 @@ function HeroCarousel() {
   return (
     <section
       aria-label="What we do"
-      className="hero relative isolate flex flex-col overflow-hidden bg-[#001a35] text-white h-[calc(100svh-5.5rem)] min-h-[600px] max-h-[860px]"
+      className="hero relative isolate flex flex-col overflow-hidden bg-navy text-white h-[calc(100svh-5rem)] min-h-[600px] max-h-[860px]"
     >
       {/* The first photo loads on its own; the rest follow once it is on screen. */}
       {slides.map((item, index) =>
@@ -88,8 +88,8 @@ function HeroCarousel() {
           />
         )
       )}
-      <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#001a35] from-30% via-[#001a35]/80 via-55% to-[#001a35]/10 md:bg-linear-to-r md:from-15% md:via-[#001a35]/75 md:via-50%" />
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-linear-to-t from-[#001a35] to-transparent" />
+      <div className="absolute inset-0 -z-10 bg-linear-to-t from-navy from-30% via-navy/80 via-55% to-navy/10 md:bg-linear-to-r md:from-15% md:via-navy/75 md:via-50%" />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-linear-to-t from-navy to-transparent" />
 
       <div className="mx-auto flex w-full max-w-7xl flex-1 items-end px-6 pb-8 sm:px-8 md:items-center md:pb-0">
         <div key={current} className="hero-copy max-w-2xl">
@@ -102,14 +102,14 @@ function HeroCarousel() {
           <div className="mt-10 flex flex-wrap gap-4">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-primary px-7 py-4 font-semibold text-white no-underline transition-colors hover:bg-[#0052a3]"
+              className="inline-flex items-center gap-2 bg-primary px-7 py-4 font-semibold text-white no-underline transition-colors hover:bg-primary-dark"
             >
               Talk to us
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
             <Link
               to={slide.link}
-              className="inline-flex items-center border border-white/60 px-7 py-4 font-semibold text-white no-underline transition-colors hover:bg-white hover:text-[#001a35]"
+              className="inline-flex items-center border border-white/60 px-7 py-4 font-semibold text-white no-underline transition-colors hover:bg-white hover:text-navy"
             >
               Learn more
             </Link>

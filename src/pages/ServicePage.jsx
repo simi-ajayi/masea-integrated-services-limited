@@ -1,175 +1,56 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import signalBg from '../assets/signal-bg.svg';
+import { ArrowRight } from 'lucide-react';
+import CallToAction from '../components/CallToAction';
+import PageHero from '../components/PageHero';
+import { services } from '../data/services';
 
 function ServicePage({ service }) {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        type: 'spring',
-        stiffness: 100
-      }
-    }
-  };
+  const others = services.filter((other) => other !== service);
 
   return (
-    <div className="w-full">
-      <motion.section 
-        className="text-white py-20 text-center relative overflow-hidden"
-        initial={{ opacity: 0, y: -50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        style={{
-          backgroundImage: `url("${signalBg}")`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
-        }}
-      >
-        <div className="absolute inset-0 bg-primary/70"></div>
-        <div className="max-w-7xl mx-auto px-8 relative z-10">
-          <motion.h1 
-            className="text-4xl md:text-5xl mb-4"
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
-          >
-            {service.name}
-          </motion.h1>
-          <motion.p 
-            className="text-xl md:text-2xl opacity-90"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.9 }}
-            transition={{ delay: 0.4 }}
-          >
-            {service.summary}
-          </motion.p>
-        </div>
-      </motion.section>
+    <>
+      <PageHero title={service.name} text={service.summary} photo={service.photo} position={service.position} />
 
-      <motion.section 
-        className="py-20 bg-white"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: '-100px' }}
-        transition={{ duration: 0.6 }}
-      >
-        <div className="max-w-7xl mx-auto px-8">
-          <motion.div 
-            className="text-center mb-16 max-w-3xl mx-auto"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-4xl md:text-5xl text-gray-800 mb-6">
-              What We Do
-            </h2>
-            <p className="text-gray-600 leading-relaxed text-lg">
-              {service.intro}
-            </p>
-          </motion.div>
+      <section className="mx-auto max-w-7xl px-6 py-20 sm:px-8 sm:py-28">
+        <p className="max-w-4xl text-2xl leading-snug font-medium tracking-tight text-pretty text-slate-900 sm:text-3xl">
+          {service.intro}
+        </p>
+        <ul className="mt-16 grid gap-x-12 sm:grid-cols-2">
+          {service.items.map((item) => (
+            <li key={item.title} className="flex gap-6 border-t border-slate-300 py-8">
+              <item.icon className="h-9 w-9 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
+              <div>
+                <h2 className="text-xl font-semibold text-slate-900 sm:text-2xl">{item.title}</h2>
+                <p className="mt-2 text-lg leading-relaxed text-slate-600">{item.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-          <motion.div 
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
+      <section className="bg-slate-100">
+        {others.map((other) => (
+          <Link
+            key={other.path}
+            to={other.path}
+            className="group mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-12 sm:px-8"
           >
-            {service.items.map((item) => (
-              <motion.div
-                key={item.title}
-                className="bg-gray-50 p-10 rounded-lg"
-                variants={itemVariants}
-                whileHover={{ 
-                  y: -10, 
-                  scale: 1.02,
-                  boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)'
-                }}
-                transition={{ type: 'spring', stiffness: 300 }}
-              >
-                <item.icon className="w-10 h-10 mb-5 text-primary" strokeWidth={1.75} aria-hidden="true" />
-                <h3 className="text-2xl text-gray-800 mb-4">
-                  {item.title}
-                </h3>
-                <p className="text-gray-600 leading-relaxed">
-                  {item.description}
-                </p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </motion.section>
+            <span>
+              <span className="block text-slate-600">We also offer</span>
+              <span className="mt-1 block text-2xl font-semibold tracking-tight text-slate-900 group-hover:text-primary sm:text-3xl">
+                {other.name}
+              </span>
+            </span>
+            <ArrowRight
+              className="h-8 w-8 shrink-0 text-primary transition-transform group-hover:translate-x-2"
+              aria-hidden="true"
+            />
+          </Link>
+        ))}
+      </section>
 
-      <motion.section 
-        className="py-20 text-white text-center relative overflow-hidden"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: '-100px' }}
-        transition={{ duration: 0.6 }}
-        style={{
-          backgroundImage: `url("${signalBg}")`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
-        }}
-      >
-        <div className="absolute inset-0 bg-primary/80"></div>
-        <div className="max-w-7xl mx-auto px-8 relative z-10">
-          <motion.h2 
-            className="text-4xl md:text-5xl mb-4"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            {service.cta}
-          </motion.h2>
-          <motion.p 
-            className="text-xl mb-8 opacity-90"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 0.9 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-          >
-            Contact us today for a consultation
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4, type: 'spring', stiffness: 200 }}
-          >
-            <Link 
-              to="/contact" 
-              className="inline-block px-10 py-4 bg-white text-primary rounded-md font-semibold uppercase tracking-wide"
-            >
-              <motion.span
-                whileHover={{ scale: 1.1, y: -3 }}
-                whileTap={{ scale: 0.95 }}
-                className="block"
-              >
-                Get Quote
-              </motion.span>
-            </Link>
-          </motion.div>
-        </div>
-      </motion.section>
-    </div>
+      <CallToAction title={service.cta} topic={service.name} />
+    </>
   );
 }
 

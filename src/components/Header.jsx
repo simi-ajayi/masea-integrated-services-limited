@@ -1,220 +1,136 @@
-import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import logo from '../assets/logo2.png';
-import { ChevronDown } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import { ChevronDown, Menu, X } from 'lucide-react';
+import Brand from './Brand';
 import { services } from '../data/services';
 
-function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isServicesOpen, setIsServicesOpen] = useState(false);
-  const location = useLocation();
+const navClass = ({ isActive }) =>
+  `flex h-20 items-center border-b-2 font-medium transition-colors hover:text-primary ${
+    isActive ? 'border-primary text-primary' : 'border-transparent text-slate-800'
+  }`;
 
-  const menuVariants = {
-    closed: {
-      x: '100%',
-      transition: {
-        type: 'spring',
-        stiffness: 300,
-        damping: 30
-      }
-    },
-    open: {
-      x: 0,
-      transition: {
-        type: 'spring',
-        stiffness: 300,
-        damping: 30
-      }
-    }
-  };
+const mobileClass = ({ isActive }) =>
+  `block border-b border-slate-200 py-4 text-lg font-medium ${isActive ? 'text-primary' : 'text-slate-900'}`;
 
-  const overlayVariants = {
-    closed: { opacity: 0, pointerEvents: 'none' },
-    open: { opacity: 1, pointerEvents: 'auto' }
-  };
+function ServicesMenu() {
+  const [open, setOpen] = useState(false);
+  const menuRef = useRef(null);
 
-  const menuItemVariants = {
-    closed: { opacity: 0, x: 20 },
-    open: (i) => ({
-      opacity: 1,
-      x: 0,
-      transition: {
-        delay: i * 0.1,
-        type: 'spring',
-        stiffness: 300
-      }
-    })
-  };
+  useEffect(() => {
+    if (!open) return undefined;
+    const closeOutside = (event) => {
+      if (!menuRef.current.contains(event.target)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    return () => document.removeEventListener('pointerdown', closeOutside);
+  }, [open]);
 
   return (
-    <motion.header 
-      className="bg-white shadow-md py-4 sticky top-0 z-50"
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+    <div
+      ref={menuRef}
+      className="relative"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          setOpen(false);
+          menuRef.current.querySelector('button').focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (event.relatedTarget && !menuRef.current.contains(event.relatedTarget)) setOpen(false);
+      }}
     >
-      <div className="max-w-7xl mx-auto px-8 py-4 flex justify-between items-center">
-        <div
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <Link to="/" className="text-primary w-40 h-28 flex items-center justify-center absolute top-0 md:left-auto left-0 text-2xl font-bold no-underline">
-          
-            <img src={logo} alt="MASEA logo" className="" />
-              <div className=' text-sm absolute bottom-7'>MASEA</div>
-          </Link>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+        className="flex h-20 cursor-pointer items-center gap-1 font-medium text-slate-800 transition-colors hover:text-primary"
+      >
+        Services
+        <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+      </button>
+      {open && (
+        <div className="absolute top-full right-0 w-96 border border-slate-200 bg-white p-3 shadow-xl shadow-slate-900/10">
+          {services.map((service) => (
+            <Link
+              key={service.path}
+              to={service.path}
+              onClick={() => setOpen(false)}
+              className="block px-4 py-4 transition-colors hover:bg-slate-100"
+            >
+              <span className="block font-semibold text-slate-900">{service.name}</span>
+              <span className="mt-1 block text-sm leading-relaxed text-slate-600">{service.summary}</span>
+            </Link>
+          ))}
         </div>
-        
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex gap-8 items-center">
-                  
-          <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
-            <Link 
-              to="/" 
-              className={`text-gray-800 font-medium no-underline hover:text-primary transition-colors ${
-                location.pathname === '/' ? 'text-primary' : ''
-              }`}
-            >
-             Home
-            </Link>
-          </motion.div>
-          <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
-            <Link 
-              to="/about" 
-              className={`text-gray-800 font-medium no-underline hover:text-primary transition-colors ${
-                location.pathname === '/about' ? 'text-primary' : ''
-              }`}
-            >
-              About us
-            </Link>
-          </motion.div>
-          
-          <div 
-            className="relative cursor-pointer"
-            onMouseEnter={() => setIsServicesOpen(true)}
-            onMouseLeave={() => setIsServicesOpen(false)}
+      )}
+    </div>
+  );
+}
+
+function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const close = () => setMenuOpen(false);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [menuOpen]);
+
+  return (
+    <header
+      className="sticky top-0 z-50 border-b border-slate-200 bg-white"
+      onKeyDown={(event) => event.key === 'Escape' && close()}
+    >
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 sm:px-8">
+        <Brand onClick={close} />
+
+        <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
+          <NavLink to="/" end className={navClass}>Home</NavLink>
+          <NavLink to="/about" className={navClass}>About us</NavLink>
+          <ServicesMenu />
+          <Link
+            to="/contact"
+            className="bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-dark"
           >
-            <motion.span 
-              className="text-gray-800 font-medium hover:text-primary flex items-center gap-0.5 transition-colors"
-              whileHover={{ scale: 1.1 }}
-            >
-              Services
-              <ChevronDown className="w-4 h-4" /> 
-            </motion.span>
-            <AnimatePresence>
-              {isServicesOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  className="absolute top-full left-0 bg-white shadow-lg rounded-md py-2 min-w-[250px] mt-2"
-                >
-                  {services.map((service, i) => (
-                    <motion.div
-                      key={service.path}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.1 + i * 0.05 }}
-                    >
-                      <Link
-                        to={service.path}
-                        className="block px-6 py-3 text-gray-800 no-underline hover:bg-blue-50 hover:text-primary transition-colors"
-                      >
-                        {service.name}
-                      </Link>
-                    </motion.div>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-  
-          <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
-            <Link 
-              to="/contact" 
-              className={`text-gray-800 font-medium no-underline hover:text-primary transition-colors ${
-                location.pathname === '/contact' ? 'text-primary' : ''
-              }`}
-            >
-              Contact
-            </Link>
-          </motion.div>
+            Contact us
+          </Link>
         </nav>
 
-        {/* Mobile Menu Button */}
-        <motion.button 
-          className="md:hidden flex flex-col bg-transparent border-none cursor-pointer p-2 gap-1 z-50 relative"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label="Toggle menu"
-          whileTap={{ scale: 0.9 }}
+        <button
+          type="button"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          className="-mr-3 flex h-12 w-12 cursor-pointer items-center justify-center text-slate-900 md:hidden"
         >
-          <motion.span 
-            className="w-6 h-0.5 bg-gray-800"
-            animate={isMenuOpen ? { rotate: 45, y: 8 } : { rotate: 0, y: 0 }}
-            transition={{ duration: 0.3 }}
-          />
-          <motion.span 
-            className="w-6 h-0.5 bg-gray-800"
-            animate={isMenuOpen ? { opacity: 0 } : { opacity: 1 }}
-            transition={{ duration: 0.3 }}
-          />
-          <motion.span 
-            className="w-6 h-0.5 bg-gray-800"
-            animate={isMenuOpen ? { rotate: -45, y: -8 } : { rotate: 0, y: 0 }}
-            transition={{ duration: 0.3 }}
-          />
-        </motion.button>
-
-        {/* Mobile Sidebar - Slides from right, half screen */}
-        <AnimatePresence>
-          {isMenuOpen && (
-            <>
-              <motion.div
-                variants={overlayVariants}
-                initial="closed"
-                animate="open"
-                exit="closed"
-                className="fixed inset-0 bg-black/50 z-40 md:hidden"
-                onClick={() => setIsMenuOpen(false)}
-              />
-              <motion.nav
-                variants={menuVariants}
-                initial="closed"
-                animate="open"
-                exit="closed"
-                className="fixed top-0 right-0 w-1/2 h-full bg-white shadow-2xl z-50 md:hidden flex flex-col py-20 px-8"
-              >
-                {[
-                  { to: '/', label: 'Home' },
-                  { to: '/about', label: 'About us' },
-                  ...services.map((service) => ({ to: service.path, label: service.name })),
-                  { to: '/contact', label: 'Contact' }
-                ].map((item, i) => (
-                  <motion.div
-                    key={item.to}
-                    custom={i}
-                    variants={menuItemVariants}
-                    initial="closed"
-                    animate="open"
-                  >
-                    <Link
-                      to={item.to}
-                      onClick={() => setIsMenuOpen(false)}
-                      className={`block py-4 text-gray-800 font-medium no-underline hover:text-primary transition-colors text-lg ${
-                        location.pathname === item.to ? 'text-primary' : ''
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  </motion.div>
-                ))}
-              </motion.nav>
-            </>
-          )}
-        </AnimatePresence>
+          {menuOpen ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
+        </button>
       </div>
-    </motion.header>
+
+      {menuOpen && (
+        <nav
+          aria-label="Main"
+          className="absolute inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto bg-white px-6 pt-2 pb-10 md:hidden"
+        >
+          <NavLink to="/" end onClick={close} className={mobileClass}>Home</NavLink>
+          <NavLink to="/about" onClick={close} className={mobileClass}>About us</NavLink>
+          {services.map((service) => (
+            <NavLink key={service.path} to={service.path} onClick={close} className={mobileClass}>
+              {service.name}
+            </NavLink>
+          ))}
+          <Link
+            to="/contact"
+            onClick={close}
+            className="mt-8 block bg-primary px-6 py-4 text-center text-lg font-semibold text-white"
+          >
+            Contact us
+          </Link>
+        </nav>
+      )}
+    </header>
   );
 }
 

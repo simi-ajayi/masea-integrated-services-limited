@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Check, Clock, Copy, Mail, MapPin, Phone } from 'lucide-react';
 import ContactForm from '../components/ContactForm';
+import PageHero from '../components/PageHero';
 import { contact, isOpen } from '../data/contact';
-import network1000 from '../assets/hero/network-1000.webp';
-import network2000 from '../assets/hero/network-2000.webp';
+import { network } from '../data/photos';
 
 const linkClass = 'font-semibold text-slate-900 underline-offset-4 hover:text-primary hover:underline';
 
@@ -50,25 +50,12 @@ function Contact() {
 
   return (
     <div className="w-full bg-slate-50">
-      <section className="relative isolate overflow-hidden bg-[#001a35] text-white">
-        <img
-          src={network2000}
-          srcSet={`${network1000} 1000w, ${network2000} 2000w`}
-          sizes="100vw"
-          alt=""
-          className="absolute inset-0 -z-20 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#001a35] from-20% to-[#001a35]/40" />
-        <div className="mx-auto max-w-7xl px-6 pt-16 pb-16 sm:px-8 sm:pt-24 lg:pb-48">
-          <h1 className="max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            Tell us what you need
-          </h1>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-slate-200 sm:text-xl">
-            A new website, a network that keeps dropping, or a problem you cannot
-            name yet. Start here.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="Tell us what you need"
+        text="A new website, a network that keeps dropping, or a problem you cannot name yet. Start here."
+        photo={network}
+        className="lg:pb-48"
+      />
 
       <section className="mx-auto grid max-w-7xl gap-12 px-6 pb-20 sm:px-8 lg:grid-cols-12 lg:gap-16">
         <div className="relative -mx-6 bg-white px-6 py-10 shadow-xl shadow-slate-900/10 sm:mx-0 sm:mt-12 sm:p-12 lg:order-2 lg:col-span-7 lg:-mt-32 lg:self-start">

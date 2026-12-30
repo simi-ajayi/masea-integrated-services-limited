@@ -3,10 +3,24 @@
 @theme {
   --color-primary: #0066cc;
   --color-primary-dark: #004499;
+  --color-navy: #001a35;
 }
 
-body {
-  background: #fff;
+@layer base {
+  body {
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+  }
+
+  footer a:focus-visible {
+    outline-color: #fff;
+  }
 }
 
 /* Home page carousel. The progress line is also the slide timer. */
@@ -32,6 +46,14 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy {
     animation: hero-copy 0.7s ease-out;
+  }
+
+  .page {
+    animation: page-in 0.35s ease-out;
+  }
+
+  @keyframes page-in {
+    from { opacity: 0; }
   }
 
   @keyframes hero-copy {
